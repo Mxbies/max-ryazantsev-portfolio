@@ -83,6 +83,8 @@ const videos={
 const projects=[
  {title:'Dogs Life',label:'Работа · Сейчас',text:'Работаю в сервисе выгула собак Dogs Life. Придумываю сюжеты, монтирую короткие видео и оформляю посты. В скетче «Начальник» показываю, кто на самом деле решает, когда заканчивается рабочий день на удалёнке.',
  items:[['walk'],['boss'],['rain','Прогулка под дождём'],['toy','Любимая игрушка']]},
+ {title:'Море рядом',label:'Мини-сайт в Telegram · Разработка',text:'Разработал мини-сайт для доставки морепродуктов с Камчатки. В нём можно выбрать продукты и оформить заказ прямо в Telegram.',
+  bot:'moreryadom_bot',logo:'assets/more-ryadom.webp'},
  {title:'ДиаСтоп',label:'Повторная практика · 3-й курс',text:'Снова прохожу практику в московском центре подологии. Смонтировал ролик о курсе для специалистов из кадров занятий и добавил титры. На первом курсе работал здесь над рекламным роликом «Одна трещина. И всё может измениться…».',
  items:[['course'],['dia','Материалы центра',2]]},
  {title:'Календари 2027',label:'ДиаСтоп · Дизайн для печати',text:'Подготовил шесть вариантов оформления календаря. Для двух обложек выбрал символ года и пейзажи, для остальных — сезонные мотивы, типографику и фирменные цвета центра.',
@@ -100,6 +102,19 @@ function tile([key,title,index=0]){
 function render(filter='all'){
  $$('.project').forEach(p=>reveal.unobserve(p));
  $('#projects').innerHTML=projects.map(p=>{
+   if(p.bot){
+    if(filter!=='all' && filter!=='web')return '';
+    const link='href="https://t.me/'+p.bot+'" target="_blank" rel="noopener noreferrer"';
+    return `<article id="more-ryadom" class="project seafood">
+     <div><p class="label">${p.label}</p><h3>${p.title}</h3>
+      <p class="desc">${p.text}</p>
+      <a ${link} class="bot-link"><svg aria-hidden="true"><use href="#plane"/></svg>@${p.bot}</a>
+     </div>
+     <a ${link} class="bot-logo" aria-label="Открыть «Море рядом» в Telegram">
+      <img src="${p.logo}" loading="lazy" alt="Логотип «Море рядом»" width="640" height="640">
+     </a>
+    </article>`;
+   }
    const items=p.items.filter(([id])=>filter==='all'||filter===(videos[id]?'video':p.style==='calendar'?'cal':'design'));
    if(!items.length)return '';
    return '<article class="project '+(p.style||'')+'"><div><p class="label">'+p.label+'</p><h3>'+p.title+'</h3><p class="desc">'+p.text+'</p></div><div class="gallery">'+items.map(tile).join('')+'</div></article>';

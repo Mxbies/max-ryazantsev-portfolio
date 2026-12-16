@@ -197,10 +197,11 @@ footer .headline{font-size:10.4vw;margin:25px 0}
 }
 @media(max-width:600px){
 .filters button span{display:none}
-.filters{display:grid;grid-template-columns:0.72fr 1fr 1.15fr 1.5fr}
-.filters button{padding-inline:3px;min-height:44px}
+.filters{display:grid;grid-template-columns:repeat(6,1fr)}
+.filters button{padding-inline:3px;min-height:44px;grid-column:span 2}
+.filters button:nth-last-child(-n+2){grid-column:span 3}
 }
-@media(max-width:355px){.filters{grid-template-columns:repeat(2,1fr)}}
+
 .portrait{position:absolute;top:50%;right:max(10%,calc((100% - 1350px)/2));translate:0 -50%;width:min(30vw,clamp(345px,28vw,440px));border-radius:26px;box-shadow:0 20px 70px #10000060;animation:enter .85s both;z-index:1;cursor:zoom-in}
 .portrait img{width:100%;height:auto;object-fit:contain;border-radius:inherit}
 @media(min-width:781px) and (max-width:1050px){
@@ -246,3 +247,14 @@ footer .headline{font-size:10.4vw;margin:25px 0}
  @keyframes frame{from{opacity:0;transform:translateX(var(--shift,0)) scale(.98)}to{opacity:1;transform:none}}
 }
 section:focus,footer:focus{outline:none}.stage video{aspect-ratio:9/16;height:min(75dvh,155vw)}
+.seafood{align-items:center;scroll-margin-top:24px}
+.bot-link{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:14px 21px;border-radius:32px;background:var(--accent);font-weight:700;letter-spacing:-.02em}
+.bot-logo{display:grid;place-items:center;overflow:hidden;background:#0b283a;border-radius:20px;isolation:isolate}
+.bot-logo img{width:min(100%,400px);height:auto;transition:transform .5s ease;mask-image:radial-gradient(circle,#000 54%,transparent 71%)}
+@media(hover:hover){
+ .bot-logo:hover img{transform:scale(1.05)}
+ .bot-link:hover{transform:translateY(-3px);background:#d32b1c}
+}
+@media(max-width:780px){
+ .bot-logo img{width:min(100%,310px)}
+}
