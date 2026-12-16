@@ -9,8 +9,8 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/700.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" as="image" href="assets/hero.webp">
-<link rel="stylesheet" href="style.css">
-<script defer src="script.js"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="script.js?v=3"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -20,21 +20,10 @@
 </defs></svg>
 <main>
 <section class="hero" id="home">
-<div class="art" aria-hidden="true">
-<svg class="portrait" viewBox="0 0 576 540" overflow="visible">
-<defs>
-<clipPath id="silhouette"><path d="M14 690 35 609 69 506C78 478 96 422 136 402L196 371Q217 355 255 345L259 325Q228 321 228 307L224 296Q224 286 218 283L220 278Q213 274 215 268L212 249Q210 246 205 241Q201 237 211 226L215 217 213 205Q199 207 182 205Q193 203 194 198Q187 199 181 195Q191 198 191 191Q185 183 175 181Q165 178 159 163Q171 178 191 178Q174 175 172 166Q188 175 193 145Q197 126 213 113Q202 121 198 125Q218 100 231 91Q241 83 263 87Q253 82 245 83Q257 83 266 86Q278 78 301 82Q320 84 346 81L336 83Q362 84 379 103L374 96Q392 106 397 122Q408 132 411 149Q411 155 419 157Q412 158 413 173Q410 185 419 200L414 196Q414 204 409 209L407 205Q403 225 395 248Q385 275 377 282L388 338Q404 341 414 355L453 368Q530 367 576 508L620 940H0Z"/></clipPath>
-<filter id="duotone" color-interpolation-filters="sRGB">
-<feColorMatrix type="saturate" values="0"/>
-<feComponentTransfer>
-<feFuncR type="table" tableValues="0 .034 .215 .56 .94 1 1 1 1 1 1"/>
-<feFuncG type="table" tableValues="0 .003 .01 .022 .065 .14 .21 .29 .4 .53 .65"/>
-<feFuncB type="table" tableValues="0 .005 .005 .012 .022 .055 .087 .12 .19 .26 .35"/>
-</feComponentTransfer></filter>
-<linearGradient id="shade" x2="0.08" y2="1"><stop offset=".46" stop-color="#070203" stop-opacity="0"/><stop offset=".8" stop-color="#070203" stop-opacity=".73"/><stop offset="1" stop-color="#070203" stop-opacity=".98"/></linearGradient>
-</defs>
-<g clip-path="url(#silhouette)"><image href="assets/hero.webp" x="-576" y="-712" width="1152" height="1536" filter="url(#duotone)"/><rect width="590" height="573" fill="url(#shade)"/></g>
-</svg></div>
+<div class="art" aria-hidden="true"></div>
+<button class="portrait" data-gallery="me" data-start="1" aria-label="Открыть фотографию на закате">
+<img src="assets/hero.webp" alt="Максим на берегу моря на закате" width="1152" height="1536" fetchpriority="high">
+</button>
 <header class="wrap">
 <a href="#home" aria-label="На главную" class="brand"><img src="assets/mark.svg" width="70" height="34" alt="MR"></a>
 <nav id="menu" aria-label="Разделы"><a class="current" href="#home">Главная</a><a href="#about">Обо мне</a><a href="#work">Работы</a><a href="#contacts">Контакты</a></nav>
