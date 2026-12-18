@@ -21,7 +21,7 @@ function glide(y,duration){
  }
  scrollFrame=requestAnimationFrame(step);
 }
-for(const type of ['touchstart','pointerdown','keydown','popstate','resize']){
+for(const type of ['touchstart','pointerdown','keydown','popstate','hashchange','pagehide','resize']){
  window.addEventListener(type,stopMotion,{passive:true});
 }
 window.addEventListener('wheel',e=>{
@@ -41,7 +41,6 @@ $$('a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{
  e.preventDefault();
  stopMotion();
  $$('nav a').forEach(a=>a.classList.toggle('current',a.hash===link.hash));
- if(location.hash!==link.hash)history.pushState(null,'',link.hash);
  const distance=target.getBoundingClientRect().top;
  target.tabIndex=-1;
  target.focus({preventScroll:true});
